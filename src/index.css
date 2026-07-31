@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #111827;
+  --color-secondary: #1F2937;
+  --color-cinemaRed: #E50914;
+  --color-gold: #FBBF24;
+  --color-lightBg: #F9FAFB;
+  
+  --font-sans: "Inter", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+}
+
+@utility glass-card {
+  background: rgba(31, 41, 55, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@utility glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover {
+    border-color: rgba(229, 9, 20, 0.4);
+    box-shadow: 0 10px 25px -5px rgba(229, 9, 20, 0.1), 0 8px 10px -6px rgba(229, 9, 20, 0.1);
+  }
+}
+
+@utility text-glow {
+  text-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+}
+
+@utility text-gradient {
+  background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, #ffffff, #e5e7eb, #E50914);
+}
+
+@layer base {
+  body {
+    @apply bg-primary text-white font-sans antialiased overflow-x-hidden selection:bg-cinemaRed selection:text-white;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-poppins;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+::-webkit-scrollbar-thumb {
+  background: #1F2937;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E50914;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
